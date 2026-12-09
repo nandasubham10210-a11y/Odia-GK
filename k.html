@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <title> 8.ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (Odia GK Quiz)</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+    .question-box { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+    .result { font-weight: bold; margin-top: 8px; }
+    .correct { color:green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <a href="k.html"><h1>NEXT</h1></a>
+
+  <h2>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (୨୦ଟି ପ୍ରଶ୍ନ)</h2>
+  <div id="quiz-container"></div>
+
+  <script>
+    const quizData = [
+  {
+    q: "ବେଦ ସମାଜର ପ୍ରତିଷ୍ଠାତା କିଏ?",
+    options: ["ସ୍ୱାମୀ ଦୟାନନ୍ଦ ସରସ୍ୱତୀ", "କେଶବ ଚନ୍ଦ୍ର ସେନ୍", "ରାଜା ରାମମୋହନ ରାୟ", "ଆତ୍ମାରାମ ପାଣ୍ଡୁରଙ୍ଗ"],
+    ans: 1
+  },
+  {
+    q: "ମୋଗଲ ସମ୍ରାଟ ଶାହଜାହାନଙ୍କ ପ୍ରକୃତ ନାମ୍ନ କଣ ଥିଲା?",
+    options: ["ସଲିମ୍", "ଖୁର୍ରମ୍ସ", "ଦାନିଆଲ୍", "ମୁରାଦ"],
+    ans: 1
+  },
+  {
+    q: "ପୃଥିବୀର ପ୍ରଥମ ମହିଳା ପ୍ରଧାନମନ୍ତ୍ରୀ କିଏ ଥିଲେ?",
+    options: ["ଇନ୍ଦ୍ରା ଗାନ୍ଧୀ", "ଶ୍ରୀମାଓ ବନ୍ଦାରନାଏକେ", "ମାର୍ଗାରେଟ୍ ଥାଚର", "ଗୋଲ୍ଡା ମେୟର"],
+    ans: 1
+  },
+  {
+    q: "ଚୌରିଚୌରା ଘଟଣା କେଉଁ ବର୍ଷ ଘଟିଥିଲା?",
+    options: ["୧୯୨୦", "୧९୨୨", "୧୯୨୫", "୧୯୩୦"],
+    ans: 1
+  },
+  {
+    q: "ଚନ୍ଦ୍ରଗୁପ୍ତ ମୌର୍ଯ୍ୟଙ୍କ ଦରବାରକୁ ଗ୍ରୀକ୍ ରାଜା ସେଲ୍ୟୁକସ୍ କାହାକୁ ପଠାଇଥିଲେ?",
+    options: ["ପ୍ଲିନି", "ମେଗାସ୍ଥିନିସ୍", "ହ୍ୟୁଏନ୍‌ସାଂ", "ଫାହସିନ୍"],
+    ans: 1
+  },
+  {
+    q: "ଗୁପ୍ତ ଯୁଗର ଶ୍ରେଷ୍ଠ ଗଣିତଜ୍ଞ ତଥା ଜ୍ୟୋତିର୍ବିଜ୍ଞାନୀ କିଏ ଥିଲେ?",
+    options: ["ବରାହମିହିର", "ଆର୍ଯ୍ୟଭଟ୍ଟ", "ଧନ୍ୱନ୍ତରୀ", "ବ୍ରହ୍ମଗୁପ୍ତ"],
+    ans: 1
+  },
+  {
+    q: "ଲର୍ଡ କର୍ଜନ୍ କେଉଁ ବର୍ଷ ବଙ୍ଗ ବିଭଜନ ଘୋଷଣା କରିଥିଲେ?",
+    options: ["୧୯୦୩", "୧୯୦୫", "୧୯୧୧", "୧୯୧୯"],
+    ans: 1
+  },
+  {
+    q: "ବୌଦ୍ଧ ଧର୍ମର ପ୍ରଥମ ସଙ୍ଗୀତି କେଉଁଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଥିଲା?",
+    options: ["ବୈଶାଳୀ", "ରାଜଗୃହ", "ପାଟଳୀପୁତ୍ର", "କୁଣ୍ଡଳବନ"],
+    ans: 1
+  },
+  {
+    q: "ସର୍ଦ୍ଦାର ବଲ୍ଲଭଭାଇ ପଟେଲ କେଉଁ ଆନ୍ଦୋଳନ ସହ ସିଧାସଳଖ ଜଡିତ ଥିଲେ?",
+    options: ["ଚମ୍ପାରଣ ସତ୍ୟାଗ୍ରହ", "ବାର୍ଦ୍ଦୋଲି ସତ୍ୟାଗ୍ରହ", "ସହଯୋଗ ଆନ୍ଦୋଳନ", "ଲବଣ ସତ୍ୟାଗ୍ରହ"],
+    ans: 1
+  },
+  {
+    q: "ଫ୍ରାନ୍ସର ରାଜ୍ୟକ୍ରାନ୍ତି କେଉଁ ବର୍ଷ ହୋଇଥିଲା?",
+    options: ["୧୭୭୬", "୧୭୮୯", "୧୭୯୯", "୧୮୧୫"],
+    ans: 1
+  },
+  {
+    q: "ସୁଲତାନ ମହମ୍ମଦ ଘୋରୀଙ୍କୁ କିଏ ପରାସ୍ତ କରିଥିଲେ?",
+    options: ["ପୃଥ୍ୱୀରାଜ ଚୌହାନ", "ରାଣା ସଙ୍ଗ", "ହେମୁ", "ମହାରଣା ପ୍ରତାପ"],
+    ans: 0
+  },
+  {
+    q: "ସମ୍ରାଟ ଅଶୋକଙ୍କ ଶିଳାଲେଖଗୁଡ଼ିକ ପ୍ରଧାନତଃ କେଉଁ ଲିପିରେ ଖୋଦିତ ହୋଇଥିଲା?",
+    options: ["ଦେବନାଗରୀ", "ବ୍ରାହ୍ମୀ", "ଖରୋଷ୍ଠୀ", "ସଂସ୍କୃତ"],
+    ans: 1
+  },
+  {
+    q: "କ୍ରିପ୍ସ ମିଶନ୍ (Cripps Mission) ଭାରତକୁ କେବେ ଆସିଥିଲା?",
+    options: ["୧୯୩୯", "୧୯୪୦", "୧୯୪୨", "୧୯୪୫"],
+    ans: 2
+  },
+  {
+    q: "ବିଜୟନଗର ସାମ୍ରାଜ୍ୟର ସବୁଠାରୁ ପ୍ରତାପୀ ରାଜା କିଏ ଥିଲେ?",
+    options: ["ବୁକ୍କା", "ହରିହର", "କୃଷ୍ଣଦେବରାୟ", "ଅଚ୍ୟୁତଦେବରାୟ"],
+    ans: 2
+  },
+  {
+    q: "ଚାଣକ୍ୟଙ୍କର ଅନ୍ୟ ଏକ ନାମ କଣ?",
+    options: ["ବିଷ୍ଣୁଗୁପ୍ତ", "ବରାହମିହିର", "ବାସୁଦେବ", "ପୁଷ୍ୟାମିତ୍ର"],
+    ans: 0
+  },
+  {
+    q: "ଇଂରେଜମାନେ ଭାରତରେ ସେମାନଙ୍କର ପ୍ରଥମ ବାଣିଜ୍ୟ କୋଠୀ କେଉଁଠାରେ ସ୍ଥାପନ କରିଥିଲେ?",
+    options: ["ସୁରଟ", "ମାଡ୍ରାସ", "ମୁମ୍ବାଇ", "କୋଲକାତା"],
+    ans: 0
+  },
+  {
+    q: "ମହାତ୍ମା ଗାନ୍ଧୀ କେଉଁ ବର୍ଷ ସାବରମତୀ ଆଶ୍ରମ ପ୍ରତିଷ୍ଠା କରିଥିଲେ?",
+    options: ["୧୯୧୫", "୧୯୧୭", "୧୯୨୦", "୧୯୩୦"],
+    ans: 1
+  },
+  {
+    q: "ଋଷିଆର ବଲଶେଭିକ୍ ବିପ୍ଳବ କେଉଁ ବର୍ଷ ହୋଇଥିଲା?",
+    options: ["୧୯୦୫", "୧୯୧୪", "୧୯୧୭", "୧୯୨୧"],
+    ans: 2
+  },
+  {
+    q: "ଆଜାଦ୍ ହିନ୍ଦ୍ ଫୌଜ୍ (INA) ର ମହିଳା ବାହିନୀର ନାମ କଣ ଥିଲା?",
+    options: ["ଝାନ୍ସୀ ରାଣୀ ରେଜିମେଣ୍ଟ", "ସୁଭାଷ ବ୍ରିଗେଡ୍", "ଆଜାଦ୍ ବ୍ରିଗେଡ୍", "ହିନ୍ଦ୍ ବାହିନୀ"],
+    ans: 0
+  },
+  {
+    q: "ଭାରତର ସିନ୍ଧୁ ସଭ୍ୟତାର ଲୋଥାଲ୍ (Lothal) ବନ୍ଦର କେଉଁଠାରେ ଅବସ୍ଥିତ?",
+    options: ["ମହାରାଷ୍ଟ୍ର", "ଗୁଜୁରାଟ", "ରାଜସ୍ଥାନ", "ପଞ୍ଜାବ"],
+    ans: 1
+  }
+    ];
+
+    const container = document.getElementById("quiz-container");
+
+    quizData.forEach((item, qIndex) => {
+      const box = document.createElement("div");
+      box.className = "question-box";
+
+      const title = document.createElement("p");
+      title.innerHTML = `<b>${item.q}</b>`;
+      box.appendChild(title);
+
+      const feedback = document.createElement("div");
+      feedback.className = "result";
+
+      item.options.forEach((opt, optIndex) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.cursor = "pointer";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${qIndex}`;
+        radio.value = optIndex;
+
+        radio.addEventListener("change", () => {
+          if (optIndex === item.ans) {
+            feedback.textContent = "ସଠିକ୍ ଉତ୍ତର ";
+            feedback.className = "result correct";
+          } else {
+            feedback.textContent = "ଭୁଲ୍ ଉତ୍ତର ";
+            feedback.className = "result wrong";
+          }
+        });
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + opt));
+        box.appendChild(label);
+      });
+
+      box.appendChild(feedback);
+      container.appendChild(box);
+    });
+
+  </script>
+
+</body>
+</html>
+
+
+

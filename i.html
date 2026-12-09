@@ -1,0 +1,170 @@
+<DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <title>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (Odia GK Quiz)</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+    .question-box { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+    .result { font-weight: bold; margin-top: 8px; }
+    .correct { color:green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <a href="d.html"><h1>NEXT</h1></a>
+
+  <h2>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (୨୦ଟି ପ୍ରଶ୍ନ)</h2>
+  <div id="quiz-container"></div>
+
+  <script>
+    const quizData = [
+  {
+    q: "ହୁମାୟୁନ୍‌ନାମା କିଏ ଲେଖିଥିଲେ?",
+    options: ["ଆକବର", "ଗୁଲବଦନ ବେଗମ୍", "ବିରବଲ", "ତାନସେନ୍"],
+    ans: 1
+  },
+  {
+    q: "ପ୍ଲାସୀ ଯୁଦ୍ଧ କେଉଁ ବର୍ଷ ହୋଇଥିଲା?",
+    options: ["୧୭୫୭", "୧୭୬୪", "୧୮୫୭", "୧୭୦୭"],
+    ans: 0
+  },
+  {
+    q: "ଭାରତରେ 'ସତୀଦାହ ପ୍ରଥା' ରଦ୍ଦ କରିବାରେ କିଏ ମୁଖ୍ୟ ଭୂମିକା ଗ୍ରହଣ କରିଥିଲେ?",
+    options: ["ରାଜା ରାମମୋହନ ରାୟ", "ଈଶ୍ୱରଚନ୍ଦ୍ର ବିଦ୍ୟାସାଗର", "ସ୍ଵାମୀ ବିବେକାନନ୍ଦ", "ଦୟାନନ୍ଦ ସରସ୍ୱତୀ"],
+    ans: 0
+  },
+  {
+    q: "ମୌର୍ଯ୍ୟ ସାମ୍ରାଜ୍ୟର ପ୍ରତିଷ୍ଠାତା କିଏ ଥିଲେ?",
+    options: ["ସମ୍ରାଟ ଅଶୋକ", "ଚନ୍ଦ୍ରଗୁପ୍ତ ମୌର୍ଯ୍ୟ", "ବିନ୍ଦୁସାର", "ପୁଷ୍ୟାମିତ୍ର ଶୁଙ୍ଗ"],
+    ans: 1
+  },
+  {
+    q: "ବିଶ୍ଵଯୁଦ୍ଧ-୧ କେଉଁ ବର୍ଷ ଆରମ୍ଭ ହୋଇଥିଲା?",
+    options: ["୧୯୧୪", "୧୯୩୯", "୧୯୧୮", "୧୯୪୫"],
+    ans: 0
+  },
+  {
+    q: "ଆର୍ଯ୍ୟମାନେ ଭାରତରେ କେଉଁ ପଥ ଦେଇ ଆସିଥିଲେ ବୋଲି ଧରାଯାଏ?",
+    options: ["ଖାଇବର ପ୍ରଣାଳୀ", "ବୋଲାନ୍ ପ୍ରଣାଳୀ", "ହିମାଳୟ", "ସମୁଦ୍ର ପଥ"],
+    ans: 0
+  },
+  {
+    q: "ତରାଇନ୍‌ର ଦ୍ଵିତୀୟ ଯୁଦ୍ଧ କେଉଁ ଦୁଇଜଣଙ୍କ ମଧ୍ୟରେ ହୋଇଥିଲା?",
+    options: ["ପୃଥ୍ୱୀରାଜ ଚୌହାନ ଓ ମହମ୍ମଦ ଘୋରୀ", "ଆକବର ଓ ହେମୁ", "ବାବର ଓ ଇବ୍ରାହିମ୍ ଲୋଦୀ", "ଅଶୋକ ଓ ସେଲ୍ୟୁକସ୍"],
+    ans: 0
+  },
+  {
+    q: "ବ୍ରହ୍ମସମାଜର ପ୍ରତିଷ୍ଠାତା କିଏ?",
+    options: ["ଦେବେନ୍ଦ୍ରନାଥ ଠାକୁର", "ରାଜା ରାମମୋହନ ରାୟ", "କେଶବ ଚନ୍ଦ୍ର ସେନ୍", "ଆତ୍ମାରାମ ପାଣ୍ଡୁରଙ୍ଗ"],
+    ans: 1
+  },
+  {
+    q: "କୁଶାଣ ବଂଶର ସବୁଠାରୁ ଶ୍ରେଷ୍ଠ ରାଜା କିଏ ଥିଲେ?",
+    options: ["କନିଷ୍କ", "ବିମ କଡ଼ଫିସେସ୍", "ହୁବିଷ୍କ", "ବାସୁଦେବ"],
+    ans: 0
+  },
+  {
+    q: "ସିଂହାସନ ଆରୋହଣ ବେଳେ ଆକବରଙ୍କ ବୟସ କେତେ ଥିଲା?",
+    options: ["୧୩ ବର୍ଷ", "୧୫ ବର୍ଷ", "୧୮ ବର୍ଷ", "୨୦ ବର୍ଷ"],
+    ans: 0
+  },
+  {
+    q: "ବେଦ କେତୋଟି?",
+    options: ["ତିନୋଟି", "ଚାରୋଟି", "ପାଞ୍ଚଟି", "ଛଅଟି"],
+    ans: 1
+  },
+  {
+    q: "ସୁଭାଷ ଚନ୍ଦ୍ର ବୋଷ 'ଆଜାଦ୍ ହିନ୍ଦ୍ ସରକାର' କେଉଁଠାରେ ଗଠନ କରିଥିଲେ?",
+    options: ["ସିଙ୍ଗାପୁର", "ଟୋକିଓ", "ବର୍ଲିନ୍", "ରଙ୍ଗୁନ୍"],
+    ans: 0
+  },
+  {
+    q: "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସର ପ୍ରଥମ ସଭାପତି କିଏ ଥିଲେ?",
+    options: ["ଏ.ଓ. ହ୍ୟୁମ୍", "ଡବ୍ଲ୍ୟୁ. ସି. ବାନାର୍ଜୀ", "ଦାଦାଭାଇ ନାରୋଜୀ", "ବଦ୍ରୁଦ୍ଦିନ୍ ତ୍ୟାବ୍‌ଜୀ"],
+    ans: 1
+  },
+  {
+    q: "ଗୁପ୍ତ ବଂଶର ସ୍ଥାପକ କିଏ?",
+    options: ["ଚନ୍ଦ୍ରଗୁପ୍ତ ପ୍ରଥମ", "ସମୁଦ୍ରଗୁପ୍ତ", "ଶ୍ରୀ ଗୁପ୍ତ", "ଚନ୍ଦ୍ରଗୁପ୍ତ ଦ୍ଵିତୀୟ"],
+    ans: 2
+  },
+  {
+    q: "ସାଇମନ୍ କମିଶନ୍ ଭାରତକୁ କେବେ ଆସିଥିଲା?",
+    options: ["୧୯୨୭", "୧୯୨୮", "୧୯୩୦", "୧୯୩୨"],
+    ans: 1
+  },
+  {
+    q: "ହର୍ଷବର୍ଦ୍ଧନଙ୍କ ନିମନ୍ତ୍ରଣ କ୍ରମେ କେଉଁ ଚୀନ ପରିବ୍ରାଜକ ଭାରତ ଆସିଥିଲେ?",
+    options: ["ଫାହସିନ୍", "ହୁଏନ୍‌ସାଂ", "ଇ-ସିଙ୍ଗ୍", "ମେଗାସ୍ଥିନିସ୍"],
+    ans: 1
+  },
+  {
+    q: "ସୁରାଟ ଅଧିବେଶନ (କଂଗ୍ରେସ ବିଭାଜନ) କେବେ ହୋଇଥିଲା?",
+    options: ["୧୯୦୫", "୧୯୦୭", "୧୯୧୧", "୧୯୧୬"],
+    ans: 1
+  },
+  {
+    q: "ଲୋଧୀ ବଂଶର ଶେଷ ସମ୍ରାଟ କିଏ ଥିଲେ?",
+    options: ["ବାହ୍ଲୋଲ ଲୋଧୀ", "ସିକନ୍ଦର ଲୋଧୀ", "ଇବ୍ରାହିମ୍ ଲୋଧୀ", "ଖିଜିର୍ ଖାଁ"],
+    ans: 2
+  },
+  {
+    q: "ଭାରତରେ ପ୍ରଥମ ରେଳ ଚଳାଚଳ କେଉଁ ବର୍ଷ ଆରମ୍ଭ ହୋଇଥିଲା?",
+    options: ["୧୮୫୦", "୧୮୫୩", "୧୮୫୭", "୧୮୬୦"],
+    ans: 1
+  },
+  {
+    q: "ଆମେରିକା ଆବିଷ୍କାର କିଏ କରିଥିଲେ?",
+    options: ["କ୍ରିଷ୍ଟାଫର କଲମ୍ବସ", "ଭାସ୍କୋ ଦା ଗାମା", "ଫର୍ଡିନାଣ୍ଡ ମାଗେଲାନ୍", "ଅମେରିଗୋ ଭେସପୁଚି"],
+    ans: 0
+  }  
+    ];
+
+    const container = document.getElementById("quiz-container");
+
+    quizData.forEach((item, qIndex) => {
+      const box = document.createElement("div");
+      box.className = "question-box";
+
+      const title = document.createElement("p");
+      title.innerHTML = `<b>${item.q}</b>`;
+      box.appendChild(title);
+
+      const feedback = document.createElement("div");
+      feedback.className = "result";
+
+      item.options.forEach((opt, optIndex) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.cursor = "pointer";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${qIndex}`;
+        radio.value = optIndex;
+
+        radio.addEventListener("change", () => {
+          if (optIndex === item.ans) {
+            feedback.textContent = "ସଠିକ୍ ଉତ୍ତର ";
+            feedback.className = "result correct";
+          } else {
+            feedback.textContent = "ଭୁଲ୍ ଉତ୍ତର ";
+            feedback.className = "result wrong";
+          }
+        });
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + opt));
+        box.appendChild(label);
+      });
+
+      box.appendChild(feedback);
+      container.appendChild(box);
+    });
+
+  </script>
+
+</body>
+</html>
+

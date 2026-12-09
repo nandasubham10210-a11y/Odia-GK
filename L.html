@@ -1,0 +1,170 @@
+<DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <title> .ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (Odia GK Quiz)</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+    .question-box { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+    .result { font-weight: bold; margin-top: 8px; }
+    .correct { color:green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <a href="k.html"><h1>NEXT</h1></a>
+
+  <h2>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (୨୦ଟି ପ୍ରଶ୍ନ)</h2>
+  <div id="quiz-container"></div>
+
+  <script>
+    const quizData =[
+  {
+    q: "ପୃଥିବୀର ସବୁଠାରୁ ବଡ଼ ମହାସାଗର କେଉଁଟି?",
+    options: ["ଆଟଲାଣ୍ଟିକ୍", "ପ୍ରଶାନ୍ତ", "ହିନ୍ଦ", "ଆର୍କଟିକ୍"],
+    ans: 1
+  },
+  {
+    q: "ଭାରତର ସବୁଠାରୁ ଲମ୍ବା ନଦୀ କେଉଁଟି?",
+    options: ["ଗୋଦାବରୀ", "ଯମୁନା", "ଗଙ୍ଗା", "ନର୍ମଦା"],
+    ans: 2
+  },
+  {
+    q: "କେଉଁ ମହାଦେଶକୁ 'ଆନ୍ଧ୍ର ମହାଦେଶ' (Dark Continent) ବୋଲି କୁହାଯାଏ?",
+    options: ["ଏସିଆ", "ଆଫ୍ରିକା", "ଅଷ୍ଟ୍ରେଲିଆ", "ଦକ୍ଷିଣ ଆମେରିକା"],
+    ans: 1
+  },
+  {
+    q: "କ୍ରାନ୍ତିୟ ବର୍ଷାଜଙ୍ଗଲ (Tropical Rainforest) ଆମାଜନ୍ କେଉଁ ମହାଦେଶରେ ଅଛି?",
+    options: ["ଆଫ୍ରିକା", "ଉତ୍ତର ଆମେରିକା", "ଦକ୍ଷିଣ ଆମେରିକା", "ଏସିଆ"],
+    ans: 2
+  },
+  {
+    q: "ଭାରତର କେଉଁ ରାଜ୍ୟକୁ 'ପାଞ୍ଚ ନଦୀର ଭୂମି' କୁହାଯାଏ?",
+    options: ["ରାଜସ୍ଥାନ", "ପଞ୍ଜାବ", "ହରିୟାଣା", "ଉତ୍ତର ପ୍ରଦେଶ"],
+    ans: 1
+  },
+  {
+    q: "ବିଶ୍ୱର ସବୁଠାରୁ ଉଚ୍ଚ ମାଳଭୂମି କେଉଁଟି?",
+    options: ["ଦେକାନ ମାଳଭୂମି", "ତିବ୍ଦତ ମାଳଭୂମି", "କୋଲୋରାଡ଼ୋ ମାଳଭୂମି", "ଆନାଟୋଲିଆ"],
+    ans: 1
+  },
+  {
+    q: "କେଉଁ ନଦୀ ଭୂମଧ୍ୟସାଗରରେ ପଡ଼ିଛି?",
+    options: ["ନୀଳନଦୀ", "ଆମାଜନ୍", "ମିସିସିପି", "ଗଙ୍ଗା"],
+    ans: 0
+  },
+  {
+    q: "କର୍କଟ କ୍ରାନ୍ତି (Tropic of Cancer) ଭାରତର କେତୋଟି ରାଜ୍ୟ ଦେଇ ଗତି କରିଛି?",
+    options: ["ଛଅଟି", "ଆଠୋଟି", "ନଅଟି", "ସାତୋଟି"],
+    ans: 1
+  },
+  {
+    q: "ବାୟୁମଣ୍ଡଳରେ ସବୁଠାରୁ ଅଧିକ ପରିମାଣରେ କେଉଁ ଗ୍ୟାସ ଥାଏ?",
+    options: ["ଅମ୍ଳଜାନ", "ଉଦ୍‌ଜାନ", "ନାଇଟ୍ରୋଜେନ୍", "କାର୍ବନ ଡାଇଅକ୍ସାଇଡ୍"],
+    ans: 2
+  },
+  {
+    q: "ବିଶ୍ୱର ସବୁଠାରୁ ଲମ୍ବା ପର୍ବତମାଳା 'ଆଣ୍ଡିଜ୍' କେଉଁଠାରେ ଅଛି?",
+    options: ["ଉତ୍ତର ଆମେରିକା", "ଦକ୍ଷିଣ ଆମେରିକା", "ୟୁରୋପ", "ଏସିଆ"],
+    ans: 1
+  },
+  {
+    q: "ଗ୍ରୀନ୍‌ୱିଚ୍ ମାନକ ସମୟ (GMT) କେଉଁ ସହର ଦେଇ ଯାଇଛି?",
+    options: ["ପ୍ୟାରିସ୍", "ଲଣ୍ଡନ", "ନ୍ୟୁୟର୍କ", "ବର୍ଲିନ୍"],
+    ans: 1
+  },
+  {
+    q: "ଭାରତର ସର୍ବୋଚ୍ଚ ଶୃଙ୍ଗ କେଉଁଟି?",
+    options: ["କାଞ୍ଚନଜଙ୍ଘା", "ନନ୍ଦା ଦେବୀ", "ଗଡ୍‌ଉଇନ୍ ଅଷ୍ଟିନ୍ (K2)", "ମାଉଣ୍ଟ ଏଭରେଷ୍ଟ"],
+    ans: 2
+  },
+  {
+    q: "ଚାଷବାସ ପାଇଁ ସବୁଠାରୁ ଉପଯୁକ୍ତ ମୃତ୍ତିକା କେଉଁଟି?",
+    options: ["ଲାଲ୍ ମାଟି", "କଳା ମାଟି", "ପଟୁ ମାଟି (Alluvial)", "ବାଲିଆ ମାଟି"],
+    ans: 2
+  },
+  {
+    q: "ଆଫ୍ରିକା ଏବଂ ୟୁରୋପକୁ କେଉଁ ସାଗର ପୃଥକ କରିଛି?",
+    options: ["ଲୋହିତ ସାଗର", "ଭୂମଧ୍ୟ ସାଗର", "କଳା ସାଗର", "ଆରବ ସାଗର"],
+    ans: 1
+  },
+  {
+    q: "ଭାରତର ଉତ୍ତର ସୀମାରେ କେଉଁ ପର୍ବତମାଳା ଅବସ୍ଥିତ?",
+    options: ["ଆରାବଳୀ", "ହିମାଳୟ", "ସାତପୁଡ଼ା", "ପଶ୍ଚିମ ଘାଟ"],
+    ans: 1
+  },
+  {
+    q: "ସୂର୍ଯ୍ୟ କିରଣ ସିଧାସଳଖ ପଡ଼ୁଥିବା ଅଞ୍ଚଳକୁ କ'ଣ କୁହାଯାଏ?",
+    options: ["ଶୀତଳ ମଣ୍ଡଳ", "ଉଷ୍ମ ମଣ୍ଡଳ", "ସମଶୀତୋଷ୍ଣ ମଣ୍ଡଳ", "ମରୁଭୂମି"],
+    ans: 1
+  },
+  {
+    q: "ଭାରତର ଦୀର୍ଘତମ ଜାତୀୟ ରାଜପଥ କେଉଁଟି?",
+    options: ["NH-44", "NH-7", "NH-1", "NH-8"],
+    ans: 0
+  },
+  {
+    q: "କେଉଁ ଦେଶକୁ 'ହଜାରେ ହ୍ରଦର ଦେଶ' ବୋଲି କୁହାଯାଏ?",
+    options: ["ନରୱେ", "ଫିନ୍‌ଲାଣ୍ଡ", "କାନାଡ଼ା", "ସ୍ୱିଜରଲ୍ୟାଣ୍ଡ"],
+    ans: 1
+  },
+  {
+    q: "ପୃଥିବୀର ଆର୍ଦ୍ରତମ ସ୍ଥାନ 'ମାଉସିନରାମ୍' (Mawsynram) କେଉଁ ରାଜ୍ୟରେ ଅଛି?",
+    options: ["ଆସାମ", "ମେଘାଳୟ", "ଅରୁଣାଚଳ ପ୍ରଦେଶ", "ସିକ୍କିମ୍"],
+    ans: 1
+  },
+  {
+    q: "ସୁଏଜ୍ କେନାଲ୍ କେଉଁ ଦୁଇଟି ସାଗରକୁ ସଂଯୋଗ କରିଛି?",
+    options: ["ଭୂମଧ୍ୟ ସାଗର ଓ ଲୋହିତ ସାଗର", "ଆରବ ସାଗର ଓ ପ୍ରଶାନ୍ତ ମହାସାଗର", "କଳା ସାଗର ଓ କ୍ୟାସପିଆନ୍)", "ଲାଲ୍ ସାଗର ଓ ପାରସ୍ୟ ଉପସାଗର"],
+    ans: 0
+  }
+    ];
+
+    const container = document.getElementById("quiz-container");
+
+    quizData.forEach((item, qIndex) => {
+      const box = document.createElement("div");
+      box.className = "question-box";
+
+      const title = document.createElement("p");
+      title.innerHTML = `<b>${item.q}</b>`;
+      box.appendChild(title);
+
+      const feedback = document.createElement("div");
+      feedback.className = "result";
+
+      item.options.forEach((opt, optIndex) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.cursor = "pointer";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${qIndex}`;
+        radio.value = optIndex;
+
+        radio.addEventListener("change", () => {
+          if (optIndex === item.ans) {
+            feedback.textContent = "ସଠିକ୍ ଉତ୍ତର ";
+            feedback.className = "result correct";
+          } else {
+            feedback.textContent = "ଭୁଲ୍ ଉତ୍ତର ";
+            feedback.className = "result wrong";
+          }
+        });
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + opt));
+        box.appendChild(label);
+      });
+
+      box.appendChild(feedback);
+      container.appendChild(box);
+    });
+
+  </script>
+
+</body>
+</html>
+

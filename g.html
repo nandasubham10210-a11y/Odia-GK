@@ -1,0 +1,170 @@
+<DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <title>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (Odia GK Quiz)</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+    .question-box { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+    .result { font-weight: bold; margin-top: 8px; }
+    .correct { color:green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <a href="d.html"><h1>NEXT</h1></a>
+
+  <h2>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (୨୦ଟି ପ୍ରଶ୍ନ)</h2>
+  <div id="quiz-container"></div>
+
+  <script>
+    const quizData = [
+  {
+    q: "ଭାରତର ପ୍ରଥମ ମହିଳା ରାଷ୍ଟ୍ରପତି କିଏ ଥିଲେ?",
+    options: ["ସରୋଜିନୀ ନାଇଡୁ", "ପ୍ରତିଭା ପାଟିଲ", "ଦ୍ରୌପଦୀ ମୁର୍ମୁ", "ଇନ୍ଦ୍ରାବତୀ"],
+    ans: 1
+  },
+  {
+    q: "ବିଶ୍ୱର ସବୁଠାରୁ ବଡ଼ ମରୁଭୂମି କେଉଁଟି?",
+    options: ["ସାହାରା", "ଥର", "ଗୋବି", "କଳାହାରି"],
+    ans: 0
+  },
+  {
+    q: "ସୂର୍ଯ୍ୟଙ୍କର ନିକଟତମ ଗ୍ରହ କେଉଁଟି?",
+    options: ["ପୃଥିବୀ", "ବୁଧ", "ଶୁକ୍ର", "ମଙ୍ଗଳ"],
+    ans: 1
+  },
+  {
+    q: "ଭାରତର ଜାତୀୟ ପତାକାରେ କେତୋଟି ରଙ୍ଗ ଥାଏ?",
+    options: ["ତିନିଟି", "ଚାରୋଟି", "ପାଞ୍ଚଟି", "ଦୁଇଟି"],
+    ans: 0
+  },
+  {
+    q: "ବିଶ୍ୱର ସବୁଠାରୁ ବଡ଼ ମହାସାଗର କେଉଁଟି?",
+    options: ["ଆଟଲାଣ୍ଟିକ୍", "ହିନ୍ଦ", "ପ୍ରଶାନ୍ତ", "ଆର୍କଟିକ୍"],
+    ans: 2
+  },
+  {
+    q: "ଭାରତର ପ୍ରଥମ ପ୍ରଧାନମନ୍ତ୍ରୀ କିଏ ଥିଲେ?",
+    options: ["ମହାତ୍ମା ଗାନ୍ଧୀ", "ଜବାହରଲାଲ୍ ନେହେରୁ", "ସର୍ଦ୍ଦାର ପଟେଲ", "ଡ. ରାଜେନ୍ଦ୍ର ପ୍ରସାଦ"],
+    ans: 1
+  },
+  {
+    q: "ପୃଥିବୀର ସବୁଠାରୁ ଉଚ୍ଚ ପର୍ବତ ଶୃଙ୍ଗ କେଉଁଟି?",
+    options: ["କେ-ଟୁ (K2)", "କାଞ୍ଚନଜଙ୍ଘା", "ମାଉଣ୍ଟ ଏଭରେଷ୍ଟ", "ନନ୍ଦା ଦେବୀ"],
+    ans: 2
+  },
+  {
+    q: "ଜାତୀୟ ବିଜ୍ଞାନ ଦିବସ କେବେ ପାଳନ କରାଯାଏ?",
+    options: ["୨୮ ଫେବୃଆରୀ", "୮ ଜାନୁଆରୀ", "୧୫ ଅଗଷ୍ଟ", "୨ ଅକ୍ଟୋବର"],
+    ans: 0
+  },
+  {
+    q: "ଫ୍ରାନ୍ସର ରାଜଧାନୀ କ'ଣ?",
+    options: ["ପ୍ୟାରିସ୍", "ଲଣ୍ଡନ", "ବର୍ଲିନ୍", "ରୋମ୍"],
+    ans: 0
+  },
+  {
+    q: "ଭାରତର ସବୁଠାରୁ ଲମ୍ବା ନଦୀ କେଉଁଟି?",
+    options: ["ଯମୁନା", "ନର୍ମଦା", "ଗଙ୍ଗା", "ଗୋଦାବରୀ"],
+    ans: 2
+  },
+  {
+    q: "ଆମେରିକାର ମୁଦ୍ରା (currency) କ'ଣ?",
+    options: ["ୟୁରୋ", "ପାଉଣ୍ଡ", "ଡଲାର", "ୟେନ୍"],
+    ans: 2
+  },
+  {
+    q: "ବିଶ୍ୱର ସବୁଠାରୁ ବଡ଼ ମହାଦେଶ କେଉଁଟି?",
+    options: ["ଆଫ୍ରିକା", "ଉତ୍ତର ଆମେରିକା", "ଏସିଆ", "ୟୁରୋପ"],
+    ans: 2
+  },
+  {
+    q: "କ୍ଷେତ୍ରଫଳ ଦୃଷ୍ଟିରୁ ଭାରତର ସବୁଠାରୁ ଛୋଟ ରାଜ୍ୟ କେଉଁଟି?",
+    options: ["ଗୋଆ", "ସିକ୍କିମ୍", "କେରଳ", "ତ୍ରିପୁରା"],
+    ans: 0
+  },
+  {
+    q: "ଭାରତରେ 'ସମ୍ବିଧାନ ଦିବସ' କେବଳ ପାଳନ କରାଯାଏ?",
+    options: ["୧୫ ଅଗଷ୍ଟ", "୨୬ ଜାନୁଆରୀ", "୨୬ ନଭେମ୍ବର", "୨ ଅକ୍ଟୋବର"],
+    ans: 2
+  },
+  {
+    q: "କେଉଁ ଗ୍ରହକୁ 'ଲାଲ୍ ଗ୍ରହ' (Red Planet) କୁହାଯାଏ?",
+    options: ["ଶୁକ୍ର", "ବୃହସ୍ପତି", "ମଙ୍ଗଳ", "ଶନି"],
+    ans: 2
+  },
+  {
+    q: "ଜାତିସଂଘ (United Nations) ର ମୁଖ୍ୟ କାର୍ଯ୍ୟାଳୟ କେଉଁଠାରେ ଅଛି?",
+    options: ["ନ୍ୟୁୟର୍କ", "ଜେନିଭା", "ପ୍ୟାରିସ୍", "ଲଣ୍ଡନ"],
+    ans: 0
+  },
+  {
+    q: "ଭାରତର ସିଲିକନ୍ ଭ୍ୟାଲି କେଉଁ ସହରକୁ କୁହାଯାଏ?",
+    options: ["ମୁମ୍ବାଇ", "ହାଇଦ୍ରାବାଦ", "ବେଙ୍ଗାଲୁରୁ", "ଚେନ୍ନାଇ"],
+    ans: 2
+  },
+  {
+    q: "ଭାରତର କେଉଁ ସହରକୁ 'ଗୋଲାପୀ ସହର' (Pink City) କୁହାଯାଏ?",
+    options: ["ଉଦୟପୁର", "ଜୟପୁର", "ଯୋଧପୁର", "ଅମୃତସର"],
+    ans: 1
+  },
+  {
+    q: "କ୍ରିକେଟର ଜନ୍ମସ୍ଥାନ କେଉଁ ଦେଶକୁ କୁହାଯାଏ?",
+    options: ["ଅଷ୍ଟ୍ରେଲିଆ", "ଭାରତ", "ଇଂଲଣ୍ଡ", "ୱେଷ୍ଟଇଣ୍ଡିଜ୍"],
+    ans: 2
+  },
+  {
+    q: "ମଣିଷ ଶରୀରରେ ସାଧାରଣତଃ କେତୋଟି ହାଡ଼ ଥାଏ?",
+    options: ["୨୦୬", "୨୧୦", "୧୯୬", "୨୨୦"],
+    ans: 0
+  }
+    ];
+
+    const container = document.getElementById("quiz-container");
+
+    quizData.forEach((item, qIndex) => {
+      const box = document.createElement("div");
+      box.className = "question-box";
+
+      const title = document.createElement("p");
+      title.innerHTML = `<b>${item.q}</b>`;
+      box.appendChild(title);
+
+      const feedback = document.createElement("div");
+      feedback.className = "result";
+
+      item.options.forEach((opt, optIndex) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.cursor = "pointer";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${qIndex}`;
+        radio.value = optIndex;
+
+        radio.addEventListener("change", () => {
+          if (optIndex === item.ans) {
+            feedback.textContent = "ସଠିକ୍ ଉତ୍ତର ";
+            feedback.className = "result correct";
+          } else {
+            feedback.textContent = "ଭୁଲ୍ ଉତ୍ତର ";
+            feedback.className = "result wrong";
+          }
+        });
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + opt));
+        box.appendChild(label);
+      });
+
+      box.appendChild(feedback);
+      container.appendChild(box);
+    });
+
+  </script>
+
+</body>
+</html>
+

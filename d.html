@@ -1,0 +1,90 @@
+<DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <title>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (Odia GK Quiz)</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+    .question-box { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+    .result { font-weight: bold; margin-top: 8px; }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <a href="4.html"><h1>NEXT</h1></a>
+
+  <h2>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (୨୦ଟି ପ୍ରଶ୍ନ)</h2>
+  <div id="quiz-container"></div>
+
+  <script>
+    const quizData = [
+  { q: "ଓଡ଼ିଶାର ରାଜ୍ୟ ପକ୍ଷୀ କିଏ?", options: ["ମୟୂର", "ଭଦଭଦଳିଆ", "ଶୁଆ", "ଚାତକ"], ans: 1 },
+  { q: "ଲିଙ୍ଗରାଜ ମନ୍ଦିର କିଏ ନିର୍ମାଣ କରିଥିଲେ?", options: ["ଯଯାତି କେଶରୀ", "ଅନଙ୍ଗଭୀମ ଦେବ", "ଚୋଡ଼ଗଙ୍ଗ ଦେବ", "ପ୍ରଥମ ନରସିଂହଦେବ"], ans: 0 },
+  { q: "ଧଉଳି ପାହାଡ଼ କେଉଁ ନଦୀ କୂଳରେ ଅବସ୍ଥିତ?", options: ["ମହାନଦୀ", "ଦୟା", "କାଠଯୋଡ଼ି", "କୁଆଖାଇ"], ans: 1 },
+  { q: "ଓଡ଼ିଶାରେ ସର୍ବପ୍ରଥମେ କେଉଁଠାରେ ବ୍ରିଟିଶ ଶାସନ ଆରମ୍ଭ ହୋଇଥିଲା?", options: ["ପୁରୀ", "ଗଞ୍ଜାମ", "ବାଲେଶ୍ୱର", "କଟକ"], ans: 1 },
+  { q: "ସାରଳା ଦାସ କେଉଁ ଯୁଗର କବି ଥିଲେ?", options: ["ସାରଳା ଯୁଗ", "ପଞ୍ଚସଖା ଯୁଗ", "ଭକ୍ତି ଯୁଗ", "ଆଧୁନିକ ଯୁଗ"], ans: 0 },
+  { q: "ଓଡ଼ିଶାର ଜାତୀୟ ରାଜପଥ ମଧ୍ୟରୁ ସବୁଠାରୁ ଲମ୍ବା କେଉଁଟି?", options: ["NH 16", "NH 20", "NH 53", "NH 49"], ans: 0 },
+  { q: "ପଶ୍ଚିମ ଓଡ଼ିଶାର ସବୁଠାରୁ ବଡ଼ ପର୍ବ କେଉଁଟି?", options: ["ରଜ", "ନୂଆଖାଇ", "ପହଳା", "ଦଶହରା"], ans: 1 },
+  { q: "ଓଡ଼ିଆ ଭାଷା କେଉଁ ବର୍ଷ ଶାସ୍ତ୍ରୀୟ ଭାଷାର ମାନ୍ୟତା ପାଇଥିଲା?", options: ["୨୦୦୮", "୨୦୧୧", "୨၀୧୪", "୨୦୧୭"], ans: 2 },
+  { q: "ପ୍ରସିଦ୍ଧ ଜଗন্ନାଥ ମନ୍ଦିରର ଉଚ୍ଚତା କେତେ?", options: ["୧୮୮ ଫୁଟ", "୨୧୪ ଫୁଟ", "୧୬୫ ଫୁଟ", "୨୪୦ ଫୁଟ"], ans: 1 },
+  { q: "ଓଡ଼ିଶାର କେଉଁ ଜିଲ୍ଲାରେ ସର୍ବାଧିକ କୋଇଲା ମିଳେ?", options: ["ଅନୁଗୋଳ", "ଝାରସୁଗୁଡ଼ା", "ସୁନ୍ଦରଗଡ଼", "ଢ଼େଙ୍କାନାଳ"], ans: 0 },
+  { q: "କେନ୍ଦ୍ରାପଡ଼ାର କେଉଁ ମିଠା ଭାରତର GI ଟ୍ୟାଗ୍ ପାଇଛି?", options: ["ରସଗୋଲା", "ଛେନାପୋଡ଼", "ରସାବଳୀ", "ଆରିସା"], ans: 2 },
+  { q: "ଓଡ଼ିଶାର ପ୍ରଥମ ଓଳିଆ ସାମ୍ବାଦିକ କିଏ ଥିଲେ?", options: ["ଗୋରୀଶଙ୍କର ରାୟ", "ଫକୀର ମୋହନ ସେନାପତି", "ରାଧାନାଥ ରାୟ", "ହରେକୃଷ୍ଣ ମହତାବ"], ans: 0 },
+  { q: "ଇନ୍ଦ୍ରାବତୀ ଜଳବିଦ୍ୟୁତ ପ୍ରକଳ୍ପ କେଉଁ ଜିଲ୍ଲାରେ ଅଛି?", options: ["କୋରାପୁଟ", "ନବରଙ୍ଗପୁର", "କଳାହାଣ୍ଡି", "ରାୟଗଡ଼"], ans: 2 },
+  { q: "ଓଡ଼ିଶାର କେଉଁ ସ୍ଥାନକୁ 'ଶ୍ରୀକ୍ଷେତ୍ର' କୁହାଯାଏ?", options: ["କୋଣାର୍କ", "ଭୁବନେଶ୍ୱର", "ପୁରୀ", "ଯାଜପୁର"], ans: 2 },
+  { q: "ସୁବର୍ଣ୍ଣରେଖା ନଦୀର ଉତ୍ପତ୍ତି ସ୍ଥାନ କେଉଁଠାରେ?", options: ["ଛୋଟନାଗପୁର ମାଳଭୂମି", "ଅମରକଣ୍ଟକ", "ସିମିଳିପାଳ", "ଗନ୍ଧମାର୍ଦ୍ଦନ"], ans: 0 },
+  { q: "ଓଡ଼ିଶାର ବୃହତ୍ତମ ଲବଣାକ୍ତ ହ୍ରଦ ଚିଲିକା କେଉଁ ଜିଲ୍ଲାକୁ ସ୍ପର୍ଶ କରିନାହିଁ?", options: ["ଖୋର୍ଦ୍ଧା", "ପୁରୀ", "ଗଞ୍ଜାମ", "କେନ୍ଦ୍ରାପଡ଼ା"], ans: 3 },
+  { q: "ଭାରତର ପ୍ରଥମ ସାମୁଦ୍ରିକ ଜାତୀୟ ଉଦ୍ୟାନ କେଉଁଟି?", options: ["ଗହୀରମଥା", "ଭିତରକନିକା", "ଚିଲିକା", "ସିମିଳିପାଳ"], ans: 0 },
+  { q: "'ମାଟିର ମଣିଷ' ଉପନ୍ୟାସ କିଏ ଲେଖିଥିଲେ?", options: ["କାଳନ୍ଦୀ ଚରଣ ପାଣିଗ୍ରହୀ", "ଗୋଦାବରୀଶ ମହାପାତ୍ର", "କାହ୍ନୁଚରଣ ମହାନ୍ତି", "ମନୋଜ ଦାସ"], ans: 0 },
+  { q: "ଓଡ଼ିଶାର ରାଜ୍ୟ ଗୀତ 'ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ' ଗାନ କରିବାର ସମୟ ସୀମା କେତେ?", options: ["୬୦ ସେକେଣ୍ଡ", "୯୦ ସେକେଣ୍ଡ", "୧୨୦ ସେକେଣ୍ଡ", "୪୫ ସେକେଣ୍ଡ"], ans: 1 },
+  { q: "ଓଡ଼ିଶାର ପ୍ରଥମ ମହିଳା ମୁଖ୍ୟମନ୍ତ୍ରୀ କିଏ ଥିଲେ?", options: ["ନନ୍ଦିନୀ ଶତପଥୀ", "ସରୋଜିନୀ ନାଇଡ଼ୁ", "ସୁଷମା ସ୍ୱରାଜ", "ତିଳୋତ୍ତମା ଦଳେଇ"], ans: 0 }
+];
+
+    const container = document.getElementById("quiz-container");
+
+    quizData.forEach((item, qIndex) => {
+      const box = document.createElement("div");
+      box.className = "question-box";
+
+      const title = document.createElement("p");
+      title.innerHTML = `<b>${item.q}</b>`;
+      box.appendChild(title);
+
+      const feedback = document.createElement("div");
+      feedback.className = "result";
+
+      item.options.forEach((opt, optIndex) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.cursor = "pointer";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${qIndex}`;
+        radio.value = optIndex;
+
+        radio.addEventListener("change", () => {
+          if (optIndex === item.ans) {
+            feedback.textContent = "ସଠିକ୍ ଉତ୍ତର ";
+            feedback.className = "result correct";
+          } else {
+            feedback.textContent = "ଭୁଲ୍ ଉତ୍ତର ";
+            feedback.className = "result wrong";
+          }
+        });
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + opt));
+        box.appendChild(label);
+      });
+
+      box.appendChild(feedback);
+      container.appendChild(box);
+    });
+
+  </script>
+
+</body>
+</html>
+

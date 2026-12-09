@@ -1,0 +1,173 @@
+<DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <title> 8.ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (Odia GK Quiz)</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+    .question-box { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+    .result { font-weight: bold; margin-top: 8px; }
+    .correct { color:green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <a href="d.html"><h1>NEXT</h1></a>
+
+  <h2>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (୨୦ଟି ପ୍ରଶ୍ନ)</h2>
+  <div id="quiz-container"></div>
+
+  <script>
+    const quizData = [
+ 
+  {
+    q: "ପାଟଳୀପୁତ୍ର ସହର କିଏ ପ୍ରତିଷ୍ଠା କରିଥିଲେ?",
+    options: ["ଅଜାତଶତ୍ରୁ", "ଉଦୟୀ", "ବିମ୍ବସାର", "ଚନ୍ଦ୍ରଗୁପ୍ତ ମୌର୍ଯ୍ୟ"],
+    ans: 1
+  },
+  {
+    q: "ମହାତ୍ମା ଗାନ୍ଧୀ କେଉଁ ଗୋଲଟେବୁଲ ବୈଠକରେ ଯୋଗ ଦେଇଥିଲେ?",
+    options: ["ପ୍ରଥମ", "ଦ୍ଵିତୀୟ", "ତୃତୀୟ", "ତିନୋଟିଯାକ"],
+    ans: 1
+  },
+  {
+    q: "ଭାରତୀୟ ସମ୍ବିଧାନର ପିତା କାହାକୁ କୁହାଯାଏ?",
+    options: ["ଡ. ରାଜେନ୍ଦ୍ର ପ୍ରସାଦ", "ଡ. ବି. ଆର. ଆମ୍ବେଦକର", "ଜବାହରଲାଲ୍ ନେହେରୁ", "ସର୍ଦ୍ଦାର ପଟେଲ"],
+    ans: 1
+  },
+  {
+    q: "ବକ୍ସର୍ ଯୁଦ୍ଧ ସମୟରେ ବଙ୍ଗଳାର ନବାବ କିଏ ଥିଲେ?",
+    options: ["ସିରାଜ-ଉଦ-ଦୌଲା", "ମୀର ଜାଫର", "ମୀର କାସିମ୍", "ନଜମୁଦ୍ଦିନ୍ ଅଲ୍ଲୀ ଖାଁ"],
+    ans: 2
+  },
+  {
+    q: "ଖାରବେଳ କେଉଁ ବଂଶର ରାଜା ଥିଲେ?",
+    options: ["ମୌର୍ଯ୍ୟ", "ମେଘବାହନ (ଚେଦି)", "ସାତବାହନ", "ଗୁପ୍ତ"],
+    ans: 1
+  },
+  {
+    q: "ଅକବରଙ୍କ ସମୟର ରାଜସ୍ୱ ମନ୍ତ୍ରୀ ତୋଡର ମଲ୍ କେଉଁ ପ୍ରଥା ପ୍ରଚଳନ କରିଥିଲେ?",
+    options: ["ଜାଗିରଦାରୀ", "ଜବ୍‌ତ", "ମନସବଦାରୀ", "ଇକ୍ତାଦାରୀ"],
+    ans: 1
+  },
+  {
+    q: "ବୁଦ୍ଧ ଚରିତମ୍ ଗ୍ରନ୍ଥର ରଚୟିତା କିଏ?",
+    options: ["ଅଶ୍ୱଘୋଷ", "ନାଗାର୍ଜୁନ", "ବସୁମିତ୍ର", "ବାଣଭଟ୍ଟ"],
+    ans: 0
+  },
+  {
+    q: "ଭାରତରେ 'ବ୍ରିଟିଶ ରାଜ୍' ର ପ୍ରଥମ ଭାଇସରାଏ କିଏ ଥିଲେ?",
+    options: ["ଲର୍ଡ କାନିଂ", "ଲର୍ଡ ଡେଲହାଉସୀ", "ଲର୍ଡ କ୍ଲାଇଭ", "ଲର୍ଡ ବେଣ୍ଟିଙ୍କ୍"],
+    ans: 0
+  },
+  {
+    q: "ପୃଥିବୀର ପ୍ରଥମ କାଗଜ ମୁଦ୍ରା କେଉଁ ଦେଶରେ ଆରମ୍ଭ ହୋଇଥିଲା?",
+    options: ["ଭାରତ", "ଚୀନ୍", "ମିଶର", "ରୋମ୍"],
+    ans: 1
+  },
+  {
+    q: "ସୁଭାଷ ଚନ୍ଦ୍ର ବୋଷ କେଉଁଠାରୁ 'DELHI CHALO' ସ୍ଲୋଗାନ ଦେଇଥିଲେ?",
+    options: ["ସିଙ୍ଗାପୁର", "ବର୍ଲିନ୍", "ଜାପାନ", "ବର୍ମା"],
+    ans: 0
+  },
+  {
+    q: "ଶିଖ୍ ଧର୍ମର ପ୍ରତିଷ୍ଠାତା କିଏ?",
+    options: ["ଗୁରୁ ଅଙ୍ଗଦ", "ଗୁରୁ ନାନକ", "ଗୁରୁ ଅର୍ଜୁନ ଦେବ", "ଗୁରୁ ଗୋବିନ୍ଦ ସିଂହ"],
+    ans: 1
+  },
+  {
+    q: "ହଳଦୀଘାଟ ଯୁଦ୍ଧ କେଉଁ ବର୍ଷ ହୋଇଥିଲା?",
+    options: ["୧୫୫୬", "୧୫୭୬", "୧୫୮୬", "୧୬୦୫"],
+    ans: 1
+  },
+  {
+    q: "ଇଣ୍ଡିକା (Indica) ପୁସ୍ତକ କିଏ ଲେଖିଥିଲେ?",
+    options: ["ଫାହସିନ୍", "ମେଗାସ୍ଥିନିସ୍", "ହୁଏନ୍‌ସାଂ", "ପ୍ଲିନି"],
+    ans: 1
+  },
+  {
+    q: "ଭାରତ ଛାଡ଼ ଆନ୍ଦୋଳନ ସମୟରେ 'କର ବା ମର' (Do or Die) ଡାକରା କିଏ ଦେଇଥିଲେ?",
+    options: ["ସୁଭାଷ ଚନ୍ଦ୍ର ବୋଷ", "ମହାତ୍ମା ଗାନ୍ଧୀ", "ଜବାହରଲାଲ୍ ନେହେରୁ", "ସର୍ଦ୍ଦାର ପଟେଲ"],
+    ans: 1
+  },
+  {
+    q: "ବିଜୟନଗର ସାମ୍ରାଜ୍ୟର ରାଜଧାନୀ କେଉଁଠାରେ ଥିଲା?",
+    options: ["ହମ୍ପି", "ବେଲୁର୍", "ମହୀଶୂର", "କାଞ୍ଜିପୁରମ୍"],
+    ans: 0
+  },
+  {
+    q: "ସ୍ଵରାଜ ଆମର ଜନ୍ମଗତ ଅଧିକାର, ଏହା କିଏ କହିଥିଲେ?",
+    options: ["ଭଗତ ସିଂହ", "ବାଳ ଗଙ୍ଗାଧର ତିଳକ", "ଲାଲା ଲଜପତ ରାୟ", "ଚନ୍ଦ୍ରଶେଖର ଆଜାଦ"],
+    ans: 1
+  },
+  {
+    q: "ପଲ୍ଲବ ବଂଶର ଶ୍ରେଷ୍ଠ ରାଜା କିଏ ଥିଲେ?",
+    options: ["ମହେନ୍ଦ୍ର ବର୍ମା", "ନରସିଂହ ବର୍ମା", "ରାଜରାଜ ଚୋଳ", "ପୁଲକେଶୀ ଦ୍ଵିତୀୟ"],
+    ans: 1
+  },
+  {
+    q: "ବଙ୍ଗଳା ବିଭଜନ (Partition of Bengal) କେବେ ହୋଇଥିଲା?",
+    options: ["୧୯୦୧", "୧୯୦୫", "୧୯୧୧", "୧୯୧୯"],
+    ans: 1
+  },
+  {
+    q: "ମହମ୍ମଦ୍ ବିନ୍ ତୁଘ୍ଲକ୍ ନିଜ ରାଜଧାନୀ ଦିଲ୍ଲୀରୁ କେଉଁଠାକୁ ସ୍ଥାନାନ୍ତର କରିଥିଲେ?",
+    options: ["ଆଗ୍ରା", "ଦୌଲତାବାଦ", "ଲାହୋର", "ମୁଲତାନ"],
+    ans: 1
+  },
+  {
+    q: "ବିଶ୍ଵଯୁଦ୍ଧ-୨ କେବେ ଶେଷ ହୋଇଥିଲା?",
+    options: ["୧୯୧୮", "૧૯૪૫", "୧୯୫୦", "୧୯୩୯"],
+    ans: 1
+  }
+
+     
+    ];
+
+    const container = document.getElementById("quiz-container");
+
+    quizData.forEach((item, qIndex) => {
+      const box = document.createElement("div");
+      box.className = "question-box";
+
+      const title = document.createElement("p");
+      title.innerHTML = `<b>${item.q}</b>`;
+      box.appendChild(title);
+
+      const feedback = document.createElement("div");
+      feedback.className = "result";
+
+      item.options.forEach((opt, optIndex) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.cursor = "pointer";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${qIndex}`;
+        radio.value = optIndex;
+
+        radio.addEventListener("change", () => {
+          if (optIndex === item.ans) {
+            feedback.textContent = "ସଠିକ୍ ଉତ୍ତର ";
+            feedback.className = "result correct";
+          } else {
+            feedback.textContent = "ଭୁଲ୍ ଉତ୍ତର ";
+            feedback.className = "result wrong";
+          }
+        });
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + opt));
+        box.appendChild(label);
+      });
+
+      box.appendChild(feedback);
+      container.appendChild(box);
+    });
+
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <title>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (Odia GK Quiz)</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+    .question-box { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+    .result { font-weight: bold; margin-top: 8px; }
+    .correct { color:green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <a href="d.html"><h1>NEXT</h1></a>
+
+  <h2>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (୨୦ଟି ପ୍ରଶ୍ନ)</h2>
+  <div id="quiz-container"></div>
+
+  <script>
+    const quizData = [
+      { q: "୧. ଓଡ଼ିଶାର ରାଜଧାନୀ କ'ଣ?", options: ["କଟକ", "ଭୁବନେଶ୍ୱର", "ପୁରୀ", "ସମ୍ବଲପୁର"], ans: 1 },
+      { q: "୨. ଓଡ଼ିଶାର ରାଜ୍ୟ ପକ୍ଷୀ କିଏ?", options: ["ମୟୂର", "ଭଦଭଦଳିଆ", "ଶୁଆ", "କୋଇଲି"], ans: 1 },
+      { q: "୩. ଓଡ଼ିଶାର ବୃହତ୍ତମ ନଦୀ କିଏ?", options: ["ବ୍ରାହ୍ମଣୀ", "ବୈତରଣୀ", "ମହାନଦୀ", "ଋଷିକୂଲ୍ୟା"], ans: 2 },
+      { q: "୪. କୋଣାର୍କ ସୂର୍ଯ୍ୟ ମନ୍ଦିର କିଏ ନିର୍ମାଣ କରିଥିଲେ?", options: ["ପ୍ରଥମ ନରସିଂହଦେବ", "ଅନଙ୍ଗଭୀମ ଦେବ", "ଖାରବେଳ", "କପିଳେନ୍ଦ୍ର ଦେବ"], ans: 0 },
+      { q: "୫. ଓଡ଼ିଶାର ରାଜ୍ୟ ପଶୁ କିଏ?", options: ["ବାଘ", "ହାତୀ", "ସମ୍ବର", "ହରିଣ"], ans: 2 },
+      { q: "୬. ଉତ୍କଳ ଦିବସ କେବେ ପାଳନ କରାଯାଏ?", options: ["୧୫ ଅଗଷ୍ଟ", "୨୬ ଜାନୁଆରୀ", "୧ ଅପ୍ରେଲ", "୨ ଅକ୍ଟୋବର"], ans: 2 },
+      { q: "୭. ଓଡ଼ିଶାର ପ୍ରଥମ ମୁଖ୍ୟମନ୍ତ୍ରୀ କିଏ ଥିଲେ?", options: ["ବିଜୁ ପଟ୍ଟନାୟକ", "ହରେକୃଷ୍ଣ ମହତାବ", "ନବକୃଷ୍ଣ ଚୌଧୁରୀ", "ଜାନକୀ ବଲ୍ଲଭ ପଟ୍ଟନାୟକ"], ans: 1 },
+      { q: "୮. ହୀରାକୁଦ ବନ୍ଧ କେଉଁ ନଦୀ ଉପରେ ନିର୍ମିତ?", options: ["ମହାନଦୀ", "ସୁବର୍ଣ୍ଣରେଖା", "ବ୍ରାହ୍ମଣୀ", "ଇନ୍ଦ୍ରାବତୀ"], ans: 0 },
+      { q: "୯. ଓଡ଼ିଶାର ସର୍ବୋଚ୍ଚ ପର୍ବତ ଶୃଙ୍ଗ କିଏ?", options: ["ମହେନ୍ଦ୍ରଗିରି", "ଦେଓମାଳି", "ଗନ୍ଧମାର୍ଦ୍ଦନ", "ମଳୟଗିରି"], ans: 1 },
+      { q: "୧୦. ଚିଲିକା ହ୍ରଦ କେଉଁ ପ୍ରକାରର ହ୍ରଦ?", options: ["ମଧୁର ଜଳ", "ଲୁଣି ଜଳ", "କୃତ୍ରିମ", "ହିମବାହ"], ans: 1 },
+      { q: "୧୧. ଓଡ଼ିଶାର ରାଜ୍ୟ ବୃକ୍ଷ କ'ଣ?", options: ["ବର", "ଅଶ୍ୱତ୍ଥ", "ଶାଳ", "ଆମ୍ବ"], ans: 1 },
+      { q: "୧୨. 'ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ' କିଏ ରଚନା କରିଥିଲେ?", options: ["ଗୋପବନ୍ଧୁ ଦାସ", "ଫକୀର ମୋହନ ସେନାପତି", "ଲକ୍ଷ୍ମୀକାନ୍ତ ମହାପାତ୍ର", "ମଧୁସୂଦନ ଦାସ"], ans: 2 },
+      { q: "୧୩. ଓଡ଼ିଶାରେ ମୋଟ କେତୋଟି ଜିଲ୍ଲା ଅଛି?", options: ["୨୮", "୩୦", "୩୨", "୨୫"], ans: 1 },
+      { q: "୧୪. ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିର କେଉଁଠାରେ ଅବସ୍ଥିତ?", options: ["ଭୁବନେଶ୍ୱର", "କଟକ", "ପୁରୀ", "ବାଲେଶ୍ୱର"], ans: 2 },
+      { q: "୧୫. ଓଡ଼ିଶାର ରାଜ୍ୟ ଫୁଲ କ'ଣ?", options: ["ପଦ୍ମ", "ଅଶୋକ", "ଗୋଲାପ", "ମଲ୍ଲୀ"], ans: 1 },
+      { q: "୧୬. 'ଛ ମାଣ ଆଠ ଗୁଣ୍ଠ' ଉପନ୍ୟାସର ଲେଖକ କିଏ?", options: ["ରାଧାନାଥ ରାୟ", "ଗଙ୍ଗାଧର ମେହେର", "ଫକୀର ମୋହନ ସେନାପତି", "ସଚ୍ଚିଦାନନ୍ଦ ରାଉତରାୟ"], ans: 2 },
+      { q: "୧୭. ଭିତରକନିକା ଜାତୀୟ ଉଦ୍ୟାନ କେଉଁ ଜିଲ୍ଲାରେ ଅଛି?", options: ["କେନ୍ଦ୍ରାପଡ଼ା", "ଭଦ୍ରକ", "ଜଗତସିଂହପୁର", "ଖୋର୍ଦ୍ଧା"], ans: 0 },
+      { q: "୧୮. ଓଡ଼ିଶାର ପ୍ରାଚୀନ ନାମ କ'ଣ ଥିଲା?", options: ["ମଗଧ", "କଳିଙ୍ଗ", "ଅବନ୍ତୀ", "କୋଶଳ"], ans: 1 },
+      { q: "୧୯. ଓଡ଼ିଶାର କେଉଁ ସହରକୁ 'ସିଲଭର ସିଟି' (ରୌପ୍ୟ ନଗରୀ) କୁହାଯାଏ?", options: ["ରାଉରକେଲା", "ବ୍ରହ୍ମପୁର", "କଟକ", "ବାଲେଶ୍ୱର"], ans: 2 },
+      { q: "୨୦. ଭାରତର ରାଷ୍ଟ୍ରପତି ହୋଇଥିବା ପ୍ରଥମ ଓଡ଼ିଆ କିଏ?", options: ["ଭି.ଭି. ଗିରି", "ଦ୍ରୌପଦୀ ମୁର୍ମୁ", "ପ୍ରଣବ ମୁଖାର୍ଜୀ", "ରାମନାଥ କୋବିନ୍ଦ"], ans: 1 }
+    ];
+
+    const container = document.getElementById("quiz-container");
+
+    quizData.forEach((item, qIndex) => {
+      const box = document.createElement("div");
+      box.className = "question-box";
+
+      const title = document.createElement("p");
+      title.innerHTML = `<b>${item.q}</b>`;
+      box.appendChild(title);
+
+      const feedback = document.createElement("div");
+      feedback.className = "result";
+
+      item.options.forEach((opt, optIndex) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.cursor = "pointer";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${qIndex}`;
+        radio.value = optIndex;
+
+        radio.addEventListener("change", () => {
+          if (optIndex === item.ans) {
+            feedback.textContent = "ସଠିକ୍ ଉତ୍ତର ";
+            feedback.className = "result correct";
+          } else {
+            feedback.textContent = "ଭୁଲ୍ ଉତ୍ତର ";
+            feedback.className = "result wrong";
+          }
+        });
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + opt));
+        box.appendChild(label);
+      });
+
+      box.appendChild(feedback);
+      container.appendChild(box);
+    });
+
+  </script>
+
+</body>
+</html>
+

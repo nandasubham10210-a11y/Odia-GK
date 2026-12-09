@@ -1,0 +1,171 @@
+<DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8">
+  <title>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (Odia GK Quiz)</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+    .question-box { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+    .result { font-weight: bold; margin-top: 8px; }
+    .correct { color:green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <a href="f.html"><h1>NEXT</h1></a>
+
+  <h2>ଓଡ଼ିଆ ସାଧାରଣ ଜ୍ଞାନ କ୍ୱିଜ୍ (୨୦ଟି ପ୍ରଶ୍ନ)</h2>
+  <div id="quiz-container"></div>
+
+  <script>
+   const quizData =[
+  {
+    q: "ପାଣିପତ୍ରର ପ୍ରଥମ ଯୁଦ୍ଧ କେବେ ହୋଇଥିଲା?",
+    options: ["୧୫୨୬", "୧୫୫୬", "୧୭୬୧", "୧୫୩୬"],
+    ans: 0
+  },
+  {
+    q: "ଭାରତରେ ମୋଗଲ ସାମ୍ରାଜ୍ୟର ପ୍ରତିଷ୍ଠାତା କିଏ ଥିଲେ?",
+    options: ["ଆକବର", "ବାବର", "ହୁମାୟୁନ୍", "ଶାହଜାହାନ"],
+    ans: 1
+  },
+  {
+    q: "ଅଶୋକ କେଉଁ ଯୁଦ୍ଧ ପରେ ବୌଦ୍ଧ ଧର୍ମ ଗ୍ରହଣ କରିଥିଲେ?",
+    options: ["କଳିଙ୍ଗ ଯୁଦ୍ଧ", "ପ୍ଲାସୀ ଯୁଦ୍ଧ", "ହଳଦୀଘାଟ ଯୁଦ୍ଧ", "ତରାଇନ୍ ଯୁଦ୍ଧ"],
+    ans: 0
+  },
+  {
+    q: "ଭାରତରେ 'ଇଂଷ୍ଟାଣ୍ଟ୍ ବ୍ରିଟିଶ୍ ରାଜ୍' ର ଶେଷ ଗଭର୍ଣ୍ଣର ଜେନେରାଲ୍ କିଏ ଥିଲେ?",
+    options: ["ଲର୍ଡ ମାଉଣ୍ଟବ୍ୟାଟେନ୍", "ଲର୍ଡ କାନିଂ", "ଲର୍ଡ ୱେଲେସଲି", "ଲର୍ଡ ଡେଲହାଉସୀ"],
+    ans: 0
+  },
+  {
+    q: "ମହମ୍ମଦ ଗଜନୀ ସୋମନାଥ ମନ୍ଦିର ଉପରେ କେବେ ଆକ୍ରମଣ କରିଥିଲେ?",
+    options: ["୧୦୦୦ ଖ୍ରୀଷ୍ଟାବ୍ଦ", "୧୦୨୫ ଖ୍ରୀଷ୍ଟାବ୍ଦ", "୧୦୫୦ ଖ୍ରୀଷ୍ଟାବ୍ଦ", "୧୧୯୧ ଖ୍ରୀଷ୍ଟାବ୍ଦ"],
+    ans: 1
+  },
+  {
+    q: "ଭାରତ ଛାଡ଼ ଆନ୍ଦୋଳନ 'Quit India Movement' କେବେ ଆରମ୍ଭ ହୋଇଥିଲା?",
+    options: ["୧୯୧୯", "୧୯୩୦", "୧९୪୨", "୧୯୪୭"],
+    ans: 2
+  },
+  {
+    q: "ସିଂହ ଭୂମିର ଝାନ୍ସୀ ରାଣୀ ଲକ୍ଷ୍మీବାଈ କେଉଁ ସ୍ଥାନରେ ସହିଦ ହୋଇଥିଲେ?",
+    options: ["ଝାନ୍ସୀ", "ଗ୍ୱାଲିୟର", "କାଶୀ", "ଦିଲ୍ଲୀ"],
+    ans: 1
+  },
+  {
+    q: "ଗୌତମ ବୁଦ୍ଧଙ୍କ ଜନ୍ମସ୍ଥାନ କେଉଁଠାରେ?",
+    options: ["ବୋଧଗୟା", "ଲୁମ୍ବିନୀ", "ସାରନାଥ", "କୁଶୀନଗର"],
+    ans: 1
+  },
+  {
+    q: "ସିନ୍ଧୁ ସଭ୍ୟତାର ଲୋକମାନେ କେଉଁ ଧାତୁ ବ୍ୟବହାର କରୁନଥିଲେ?",
+    options: ["ତମ୍ବା", "କଂସା", "ଲୁହା", "ସୁନା"],
+    ans: 2
+  },
+  {
+    q: "ମହାତ୍ମା ଗାନ୍ଧୀଙ୍କର ପ୍ରଥମ ସତ୍ୟାଗ୍ରହ ଭାରତରେ କେଉଁଠାରେ ହୋଇଥିଲା?",
+    options: ["ଦାଣ୍ଡି", "ଚମ୍ପାରଣ", "ଅହମ୍ମଦାବାଦ", "ଖେଡ଼ା"],
+    ans: 1
+  },
+  {
+    q: "ଦିଲ୍ଲୀ ସଲ୍‌ତନତର ପ୍ରଥମ ମହିଳା ଶାସକ କିଏ ଥିଲେ?",
+    options: ["ଚାନ୍ଦ ବିବି", "ରଜିଆ ସୁଲତାନ", "ଜାହାନାରା", "ମୁମତାଜ୍ ମହଲ"],
+    ans: 1
+  },
+  {
+    q: "ବକ୍ସର୍ ଯୁଦ୍ଧ କେଉଁ ବର୍ଷ ହୋଇଥିଲା?",
+    options: ["୧୭୫୭", "୧୭୬୪", "୧୭୮୦", "୧୮୫୭"],
+    ans: 1
+  },
+  {
+    q: "ଆଜାଦ୍ ହିନ୍ଦ୍ ଫୌଜ୍ (INA) ର ପ୍ରତିଷ୍ଠା କିଏ କରିଥିଲେ?",
+    options: ["ସୁଭାଷ ଚନ୍ଦ୍ର ବୋଷ", "ରାସବିହାରୀ ବୋଷ", "ମୋହନ ସିଂହ", "ଜବାହରଲାଲ୍ ନେହେରୁ"],
+    ans: 2
+  },
+  {
+    q: "ଭାରତର ସମ୍ବିଧାନ କେବେ ଗୃହୀତ ହୋଇଥିଲା?",
+    options: ["୧୫ ଅଗଷ୍ଟ ୧୯୪୭", "୨୬ ଜାନୁଆରୀ ୧୯୫୦", "୨୬ ନଭେମ୍ବର ୧୯୪୯", "୨ ଅକ୍ଟୋବର ୧୯୪୮"],
+    ans: 2
+  },
+  {
+    q: "ପର୍ତ୍ତୁଗୀଜ୍ ନାବିକ ଭାସ୍କୋ ଦା ଗାମା କେବେ ଭାରତକୁ ଜଳପଥ ଆବିଷ୍କାର କରିଥିଲେ?",
+    options: ["୧୪୯૨", "୧୪୯୮", "୧୫୦୦", "୧୫୧୦"],
+    ans: 1
+  },
+  {
+    q: "ଯୋଗାଶାସ୍ତ୍ରର ପ୍ରଣେତା କାହାକୁ କୁହାଯାଏ?",
+    options: ["ପତଞ୍ଜଳି", "କପିଳ", "ଗୌତମ", "କଣାଦ"],
+    ans: 0
+  },
+  {
+    q: "ବିଜୟନଗର ସାମ୍ରାଜ୍ୟର ପ୍ରତିଷ୍ଠାତା କିଏ ଥିଲେ?",
+    options: ["କୃଷ୍ଣଦେବରାୟ", "ହରିହର ଓ ବୁକ୍କା", "ଦେବରାୟ", "ରାମରାୟ"],
+    ans: 1
+  },
+  {
+    q: "ଜାଲିୱାନୱାଲା ବାଗ୍ ହତ୍ୟାକାଣ୍ଡ କେବେ ଘଟିଥିଲା?",
+    options: ["୧୩ ଅପ୍ରେଲ ୧୯୧୯", "୧୫ ଅଗଷ୍ଟ ୧୯୨୦", "୧୦ ମାର୍ଚ୍ଚ ୧୯୧୮", "୨୬ ଜାନୁଆରୀ ୧୯୨୨"],
+    ans: 0
+  },
+  {
+    q: "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସର ପ୍ରଥମ ଅଧିବେଶନ କେଉଁଠାରେ ଅନୁଷ୍ଠିତ ହୋଇଥିଲା?",
+    options: ["କୋଲକାତା", "ମୁମ୍ବାଇ", "ଦିଲ୍ଲୀ", "ମାଡ୍ରାସ"],
+    ans: 1
+  },
+  {
+    q: "ସମ୍ରାଟ ଆକବରଙ୍କ ରାଜସ୍ୱ ମନ୍ତ୍ରୀ କିଏ ଥିଲେ?",
+    options: ["ବୀରବଳ", "ତାନସେନ୍", "ରାଜା ଟୋଡର ମଲ୍", "ମାନ ସିଂହ"],
+    ans: 2
+  }
+
+    ];
+
+    const container = document.getElementById("quiz-container");
+
+    quizData.forEach((item, qIndex) => {
+      const box = document.createElement("div");
+      box.className = "question-box";
+
+      const title = document.createElement("p");
+      title.innerHTML = `<b>${item.q}</b>`;
+      box.appendChild(title);
+
+      const feedback = document.createElement("div");
+      feedback.className = "result";
+
+      item.options.forEach((opt, optIndex) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.cursor = "pointer";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${qIndex}`;
+        radio.value = optIndex;
+
+        radio.addEventListener("change", () => {
+          if (optIndex === item.ans) {
+            feedback.textContent = "ସଠିକ୍ ଉତ୍ତର ";
+            feedback.className = "result correct";
+          } else {
+            feedback.textContent = "ଭୁଲ୍ ଉତ୍ତର ";
+            feedback.className = "result wrong";
+          }
+        });
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + opt));
+        box.appendChild(label);
+      });
+
+      box.appendChild(feedback);
+      container.appendChild(box);
+    });
+
+  </script>
+
+</body>
+</html>
+
